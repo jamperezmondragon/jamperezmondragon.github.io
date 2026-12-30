@@ -1,0 +1,21 @@
+[Unit]
+Description=Sitio personal jampm.org (nginx en 127.0.0.1:8100)
+After=network.target
+
+[Service]
+ExecStart=/usr/sbin/nginx -e stderr -c /etc/jampm-web/nginx.conf
+ExecReload=/bin/kill -HUP $MAINPID
+KillSignal=SIGQUIT
+Restart=on-failure
+DynamicUser=yes
+RuntimeDirectory=jampm-web
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+MemoryMax=256M
+# Los núcleos 7 y 8 son del juez de la OMI.
+CPUAffinity=0-5
+
+[Install]
+WantedBy=multi-user.target
